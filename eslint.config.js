@@ -4,7 +4,7 @@ import reactHooks from "eslint-plugin-react-hooks";
 
 export default [
 	{
-		ignores: ["**/node_modules", "**/dist", "**/coverage"],
+		ignores: ["**/node_modules", "**/dist", "**/coverage", "**/storybook-static"],
 	},
 	{
 		plugins: {
@@ -64,7 +64,7 @@ export default [
 		languageOptions: {
 			parser: tseslint.parser,
 			parserOptions: {
-				project: true,
+				project: ["./tsconfig.json", "./tsconfig.storybook.json"],
 			},
 		},
 		rules: {
@@ -81,7 +81,7 @@ export default [
 		},
 	},
 	{
-		files: ["src/**/*.{js,jsx,ts,tsx}"],
+		files: ["{src,stories,.storybook}/**/*.{js,jsx,ts,tsx}"],
 		plugins: { "react-hooks": reactHooks },
 		rules: {
 			"react-hooks/rules-of-hooks": "error",

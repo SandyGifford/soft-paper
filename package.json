@@ -19,7 +19,9 @@
 	],
 	"scripts": {
 		"build": "vite build && tsc --emitDeclarationOnly",
-		"typecheck": "tsc --noEmit",
+		"typecheck": "tsc --noEmit && tsc -p tsconfig.storybook.json",
+		"storybook": "storybook dev -p 6006",
+		"build-storybook": "storybook build",
 		"lint": "eslint .",
 		"lint:fix": "eslint . --fix",
 		"format": "prettier --write '**/*.{js,jsx,ts,tsx,json,md,scss}'",
@@ -35,6 +37,7 @@
 		"@eslint/js": "^10.0.1",
 		"@mantine/core": "^9.8.2",
 		"@mantine/hooks": "^9.8.2",
+		"@storybook/react-vite": "^11.0.7",
 		"@types/react": "^19.2.18",
 		"@types/react-dom": "^19.2.7",
 		"eslint": "^10.17.0",
@@ -43,6 +46,7 @@
 		"react": "^19.2.8",
 		"react-dom": "^19.2.8",
 		"sass": "^1.104.0",
+		"storybook": "^11.0.7",
 		"typescript": "latest",
 		"typescript-eslint": "^8.76.0",
 		"vite": "^8.2.2"
